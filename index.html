@@ -164,7 +164,7 @@ body::after{content:'';position:fixed;bottom:64px;left:0;right:0;height:90px;bac
     <div class="bal-icon">🪙</div>
     <div class="bal-col">
       <div class="bal-main" id="balEl">0</div>
-      <div class="bal-sub" data-i18n="balance">OPT Balance</div>
+      <div class="bal-sub" data-i18n="balance">$ Balance</div>
     </div>
   </div>
 </div>
@@ -234,7 +234,7 @@ body::after{content:'';position:fixed;bottom:64px;left:0;right:0;height:90px;bac
     <div class="panel-header">
       <div>
         <div class="panel-title" data-i18n="tasks_title">📋 Missions</div>
-        <div class="panel-sub" data-i18n="tasks_sub">Complete missions, earn bonus OPT</div>
+        <div class="panel-sub" data-i18n="tasks_sub">Complete missions, earn bonus $</div>
       </div>
     </div>
     <div class="task-list" id="taskList"></div>
@@ -306,12 +306,12 @@ body::after{content:'';position:fixed;bottom:64px;left:0;right:0;height:90px;bac
 // ═══════════════════════════════════════
 const LANGS = {
   en: {
-    balance:"OPT Balance", per_sec:"OPT / sec", per_hour:"OPT / hour", properties:"Properties",
+    balance:"$ Balance", per_sec:"$ / sec", per_hour:"$ / hour", properties:"Properties",
     market_title:"🏪 Property Market", market_sub:"Buy properties, earn passive income",
     portfolio_title:"🏙️ My Portfolio", portfolio_empty_sub:"No properties yet",
     portfolio_empty_msg:"You don't own any properties yet.\nGo to the Market and buy your first one!",
     lb_title:"🏆 Real Estate Tycoons", lb_sub:"Ranked by passive income",
-    tasks_title:"📋 Missions", tasks_sub:"Complete missions, earn bonus OPT",
+    tasks_title:"📋 Missions", tasks_sub:"Complete missions, earn bonus $",
     nav_market:"Market", nav_portfolio:"Portfolio", nav_rank:"Ranking", nav_tasks:"Missions",
     modal_cur_level:"💰 Current Level", modal_next_income:"📈 Next Income",
     modal_cost:"💸 Cost", modal_roi:"⏱️ Payback",
@@ -320,26 +320,26 @@ const LANGS = {
     lbl_level:"Lv.", lbl_none:"None", lbl_max:"MAX",
     lbl_sec:"/s", lbl_hr:"/hr",
     btn_buy:"Buy", btn_upgrade:"Upgrade", btn_max:"✓ MAX",
-    toast_noopt:"💰 Not enough OPT!", toast_maxlvl:"Already max level!",
-    toast_bought:(n,inc)=>`${n} purchased! +${inc} OPT/s`,
-    toast_upgraded:(n,inc)=>`${n} upgraded! +${inc} OPT/s`,
-    toast_task:"🎉 Mission complete! +",
+    toast_noopt:"💰 Not enough $!", toast_maxlvl:"Already max level!",
+    toast_bought:(n,inc)=>`${n} purchased! +$${inc}/s`,
+    toast_upgraded:(n,inc)=>`${n} upgraded! +$${inc}/s`,
+    toast_task:"🎉 Mission complete! +$",
     me:"(Me)", props_unit:"properties",
-    modal_max_msg:(n,inc)=>`<b>${n} is at max level! ✓</b><br>Currently earning ${inc} OPT/s.`,
-    modal_buy_msg:(n,inc,roi)=>`Buy <b>${n}</b> to start earning <b>${inc} OPT/s</b>. Pays back in ~<b>${roi}</b>.`,
-    modal_upg_msg:(cur,nxt,diff)=>`Upgrade: Income <b>${cur}</b> → <b>${nxt} OPT/s</b>. (+${diff} OPT/s)`,
+    modal_max_msg:(n,inc)=>`<b>${n} is at max level! ✓</b><br>Currently earning ${inc}$/s.`,
+    modal_buy_msg:(n,inc,roi)=>`Buy <b>${n}</b> to start earning <b>${inc}$/s</b>. Pays back in ~<b>${roi}</b>.`,
+    modal_upg_msg:(cur,nxt,diff)=>`Upgrade: Income <b>${cur}</b> → <b>${nxt}$/s</b>. (+$${diff}/s)`,
     fmtTime:(s)=>{s=Math.floor(s);if(s<60)return s+'s';if(s<3600)return Math.floor(s/60)+'m';if(s<86400)return Math.floor(s/3600)+'h';return Math.floor(s/86400)+'d';},
-    port_sub:(c,i)=>`${c} properties · ${i} OPT/s`,
+    port_sub:(c,i)=>`${c} properties · $${i}/s`,
     ranks:["🏚️ Tenant","🏠 Homeowner","🏢 Landlord","🏙️ Realtor","💎 Developer","👑 Magnate","🌍 Tycoon","🚀 Galactic CEO"],
     tier_labels:{1:"🏘️ Starter Properties",2:"🏙️ Commercial Real Estate",3:"💎 Luxury Segment",4:"👑 Ultra Premium"},
     tasks:[
       {name:"First Purchase",desc:"Buy any property"},
       {name:"5 Properties",desc:"Add 5 properties to your portfolio"},
       {name:"Commercial Entry",desc:"Buy a Tier 2 property"},
-      {name:"Passive Income 100",desc:"Earn 100 OPT per second"},
+      {name:"Passive Income 100",desc:"Earn 100 $ per second"},
       {name:"Luxury Club",desc:"Buy a Tier 3 property"},
-      {name:"Rich List",desc:"Earn a total of 500,000 OPT"},
-      {name:"Tycoon",desc:"Earn 10,000 OPT per second"},
+      {name:"Rich List",desc:"Earn a total of $500,000"},
+      {name:"Tycoon",desc:"Earn 10,000 $ per second"},
     ],
     props:[
       {name:"Basement Flat",    loc:"Küçükçekmece, Istanbul"},
@@ -358,12 +358,12 @@ const LANGS = {
     lb_me_label:"(Me)",
   },
   tr: {
-    balance:"OPT Bakiye", per_sec:"OPT / sn", per_hour:"OPT / saat", properties:"Mülk Sayısı",
+    balance:"$ Bakiye", per_sec:"$ / sn", per_hour:"$ / saat", properties:"Mülk Sayısı",
     market_title:"🏪 Emlak Pazarı", market_sub:"Mülk al, pasif gelir kazan",
     portfolio_title:"🏙️ Portföyüm", portfolio_empty_sub:"Henüz mülk yok",
     portfolio_empty_msg:"Henüz hiç mülkün yok.\nPazara git ve ilk mülkünü satın al!",
     lb_title:"🏆 Emlak Zenginleri", lb_sub:"En yüksek pasif gelire göre",
-    tasks_title:"📋 Görevler", tasks_sub:"Tamamla, bonus OPT kazan",
+    tasks_title:"📋 Görevler", tasks_sub:"Tamamla, bonus $ kazan",
     nav_market:"Pazar", nav_portfolio:"Portföy", nav_rank:"Sıralama", nav_tasks:"Görevler",
     modal_cur_level:"💰 Mevcut Seviye", modal_next_income:"📈 Sonraki Gelir",
     modal_cost:"💸 Maliyet", modal_roi:"⏱️ Geri Dönüş",
@@ -372,26 +372,26 @@ const LANGS = {
     lbl_level:"Sev.", lbl_none:"Yok", lbl_max:"MAKS",
     lbl_sec:"/sn", lbl_hr:"/sa",
     btn_buy:"Satın Al", btn_upgrade:"Yükselt", btn_max:"✓ MAKS",
-    toast_noopt:"💰 Yeterli OPT yok!", toast_maxlvl:"Maksimum seviye!",
-    toast_bought:(n,inc)=>`${n} satın alındı! +${inc} OPT/sn`,
-    toast_upgraded:(n,inc)=>`${n} yükseltildi! +${inc} OPT/sn`,
-    toast_task:"🎉 Görev tamamlandı! +",
+    toast_noopt:"💰 Yeterli $ yok!", toast_maxlvl:"Maksimum seviye!",
+    toast_bought:(n,inc)=>`${n} satın alındı! +$${inc}/sn`,
+    toast_upgraded:(n,inc)=>`${n} yükseltildi! +$${inc}/sn`,
+    toast_task:"🎉 Görev tamamlandı! +$",
     me:"(Sen)", props_unit:"mülk",
-    modal_max_msg:(n,inc)=>`<b>${n} maksimum seviyede! ✓</b><br>Şu an ${inc} OPT/sn kazandırıyor.`,
-    modal_buy_msg:(n,inc,roi)=>`<b>${n}</b>'i satın alarak <b>${inc} OPT/sn</b> pasif gelir kazan. ~<b>${roi}</b> içinde geri döner.`,
-    modal_upg_msg:(cur,nxt,diff)=>`Yükseltme: Gelir <b>${cur}</b> → <b>${nxt} OPT/sn</b>. (+${diff} OPT/sn artış)`,
+    modal_max_msg:(n,inc)=>`<b>${n} maksimum seviyede! ✓</b><br>Şu an ${inc}$/sn kazandırıyor.`,
+    modal_buy_msg:(n,inc,roi)=>`<b>${n}</b>'i satın alarak <b>${inc}$/sn</b> pasif gelir kazan. ~<b>${roi}</b> içinde geri döner.`,
+    modal_upg_msg:(cur,nxt,diff)=>`Yükseltme: Gelir <b>${cur}</b> → <b>${nxt}$/sn</b>. (+$${diff}/sn artış)`,
     fmtTime:(s)=>{s=Math.floor(s);if(s<60)return s+'sn';if(s<3600)return Math.floor(s/60)+'dk';if(s<86400)return Math.floor(s/3600)+'sa';return Math.floor(s/86400)+'gün';},
-    port_sub:(c,i)=>`${c} mülk · ${i} OPT/sn`,
+    port_sub:(c,i)=>`${c} mülk · $${i}/sn`,
     ranks:["🏚️ Kiracı","🏠 Ev Sahibi","🏢 Kiraya Veren","🏙️ Emlakçı","💎 Developer","👑 Magnate","🌍 Tycoon","🚀 Galaktik CEO"],
     tier_labels:{1:"🏘️ Başlangıç Mülkleri",2:"🏙️ Ticari Gayrimenkul",3:"💎 Lüks Segment",4:"👑 Ultra Premium"},
     tasks:[
       {name:"İlk Mülkünü Al",   desc:"Herhangi bir mülk satın al"},
       {name:"5 Mülk Sahibi Ol", desc:"Portföyüne 5 mülk ekle"},
       {name:"Ticari Giriş",     desc:"Tier 2 mülk satın al"},
-      {name:"Pasif Gelir 100",  desc:"Saniyede 100 OPT kazan"},
+      {name:"Pasif Gelir 100",  desc:"Saniyede 100 $ kazan"},
       {name:"Lüks Kulübü",      desc:"Tier 3 mülk satın al"},
-      {name:"Zengin Listesi",   desc:"Toplam 500.000 OPT kazan"},
-      {name:"Tycoon",           desc:"Saniyede 10.000 OPT kazan"},
+      {name:"Zengin Listesi",   desc:"Toplam $500.000 kazan"},
+      {name:"Tycoon",           desc:"Saniyede 10.000 $ kazan"},
     ],
     props:[
       {name:"Bodrum Daire",     loc:"Küçükçekmece, İstanbul"},
@@ -410,12 +410,12 @@ const LANGS = {
     lb_me_label:"(Sen)",
   },
   th: {
-    balance:"OPT คงเหลือ", per_sec:"OPT / วิ", per_hour:"OPT / ชม.", properties:"จำนวนทรัพย์",
+    balance:"$ คงเหลือ", per_sec:"$ / วิ", per_hour:"$ / ชม.", properties:"จำนวนทรัพย์",
     market_title:"🏪 ตลาดอสังหาริมทรัพย์", market_sub:"ซื้ออสังหาฯ รับรายได้แบบ passive",
     portfolio_title:"🏙️ พอร์ตของฉัน", portfolio_empty_sub:"ยังไม่มีทรัพย์สิน",
     portfolio_empty_msg:"คุณยังไม่มีทรัพย์สินเลย\nไปที่ตลาดและซื้อทรัพย์แรกของคุณ!",
     lb_title:"🏆 เศรษฐีอสังหาริมทรัพย์", lb_sub:"จัดอันดับตามรายได้ passive",
-    tasks_title:"📋 ภารกิจ", tasks_sub:"ทำภารกิจให้สำเร็จ รับ OPT โบนัส",
+    tasks_title:"📋 ภารกิจ", tasks_sub:"ทำภารกิจให้สำเร็จ รับ $ โบนัส",
     nav_market:"ตลาด", nav_portfolio:"พอร์ต", nav_rank:"อันดับ", nav_tasks:"ภารกิจ",
     modal_cur_level:"💰 ระดับปัจจุบัน", modal_next_income:"📈 รายได้ถัดไป",
     modal_cost:"💸 ราคา", modal_roi:"⏱️ คืนทุน",
@@ -424,26 +424,26 @@ const LANGS = {
     lbl_level:"ระดับ", lbl_none:"ยังไม่มี", lbl_max:"สูงสุด",
     lbl_sec:"/วิ", lbl_hr:"/ชม.",
     btn_buy:"ซื้อเลย", btn_upgrade:"อัปเกรด", btn_max:"✓ สูงสุด",
-    toast_noopt:"💰 OPT ไม่พอ!", toast_maxlvl:"ถึงระดับสูงสุดแล้ว!",
-    toast_bought:(n,inc)=>`ซื้อ ${n} แล้ว! +${inc} OPT/วิ`,
-    toast_upgraded:(n,inc)=>`อัปเกรด ${n} แล้ว! +${inc} OPT/วิ`,
-    toast_task:"🎉 ภารกิจสำเร็จ! +",
+    toast_noopt:"💰 $ ไม่พอ!", toast_maxlvl:"ถึงระดับสูงสุดแล้ว!",
+    toast_bought:(n,inc)=>`ซื้อ ${n} แล้ว! +$${inc}/วิ`,
+    toast_upgraded:(n,inc)=>`อัปเกรด ${n} แล้ว! +$${inc}/วิ`,
+    toast_task:"🎉 ภารกิจสำเร็จ! +$",
     me:"(ฉัน)", props_unit:"ทรัพย์",
-    modal_max_msg:(n,inc)=>`<b>${n} ถึงระดับสูงสุดแล้ว! ✓</b><br>กำลังสร้างรายได้ ${inc} OPT/วิ`,
-    modal_buy_msg:(n,inc,roi)=>`ซื้อ <b>${n}</b> เพื่อรับ <b>${inc} OPT/วิ</b> คืนทุนใน ~<b>${roi}</b>`,
-    modal_upg_msg:(cur,nxt,diff)=>`อัปเกรด: รายได้ <b>${cur}</b> → <b>${nxt} OPT/วิ</b> (+${diff} OPT/วิ)`,
+    modal_max_msg:(n,inc)=>`<b>${n} ถึงระดับสูงสุดแล้ว! ✓</b><br>กำลังสร้างรายได้ ${inc}$/วิ`,
+    modal_buy_msg:(n,inc,roi)=>`ซื้อ <b>${n}</b> เพื่อรับ <b>${inc}$/วิ</b> คืนทุนใน ~<b>${roi}</b>`,
+    modal_upg_msg:(cur,nxt,diff)=>`อัปเกรด: รายได้ <b>${cur}</b> → <b>${nxt}$/วิ</b> (+$${diff}/วิ)`,
     fmtTime:(s)=>{s=Math.floor(s);if(s<60)return s+'วิ';if(s<3600)return Math.floor(s/60)+'น.';if(s<86400)return Math.floor(s/3600)+'ชม.';return Math.floor(s/86400)+'วัน';},
-    port_sub:(c,i)=>`${c} ทรัพย์ · ${i} OPT/วิ`,
+    port_sub:(c,i)=>`${c} ทรัพย์ · $${i}/วิ`,
     ranks:["🏚️ ผู้เช่า","🏠 เจ้าของบ้าน","🏢 เจ้าของที่ให้เช่า","🏙️ นายหน้า","💎 นักพัฒนา","👑 เจ้าสัว","🌍 ไทคูน","🚀 ซีอีโอจักรวาล"],
     tier_labels:{1:"🏘️ อสังหาฯ เริ่มต้น",2:"🏙️ อสังหาฯ เชิงพาณิชย์",3:"💎 เซกเมนต์ลักซ์ชัวรี",4:"👑 อัลตร้า พรีเมียม"},
     tasks:[
       {name:"ซื้อทรัพย์แรก",      desc:"ซื้ออสังหาริมทรัพย์ชิ้นแรก"},
       {name:"มี 5 ทรัพย์",         desc:"เพิ่มทรัพย์สิน 5 ชิ้นในพอร์ต"},
       {name:"เข้าสู่เชิงพาณิชย์", desc:"ซื้ออสังหาฯ ระดับ 2"},
-      {name:"รายได้ passive 100",  desc:"รับ OPT 100 ต่อวินาที"},
+      {name:"รายได้ passive 100",  desc:"รับ $ 100 ต่อวินาที"},
       {name:"สมาชิกลักซ์ชัวรี",   desc:"ซื้ออสังหาฯ ระดับ 3"},
-      {name:"รายชื่อผู้มั่งคั่ง",  desc:"รับ OPT รวม 500,000"},
-      {name:"ไทคูน",               desc:"รับ OPT 10,000 ต่อวินาที"},
+      {name:"รายชื่อผู้มั่งคั่ง",  desc:"รับ $ รวม 500,000"},
+      {name:"ไทคูน",               desc:"รับ $ 10,000 ต่อวินาที"},
     ],
     props:[
       {name:"ห้องใต้ดิน",         loc:"Küçükçekmece, อิสตันบูล"},
@@ -553,7 +553,19 @@ function setLang(lang){
 function propCost(p){ const lvl=G.propLevels[p.id]; return lvl===0?p.baseCost:Math.floor(p.baseCost*Math.pow(p.costMult,lvl)); }
 function propIncome(p,level){ const lvl=level!==undefined?level:G.propLevels[p.id]; if(lvl===0)return 0; return Math.floor(p.baseIncome*Math.pow(p.incomeMult,lvl-1)); }
 function recomputeIncome(){ let tot=0,pr=0; PROP_BASE.forEach(p=>{ const l=G.propLevels[p.id]; if(l>0){tot+=propIncome(p);pr++;} }); G.incomePerSec=tot; G.totalProps=pr; }
-function fmt(n){ n=Math.floor(n); if(n>=1e9)return (n/1e9).toFixed(2)+'B'; if(n>=1e6)return (n/1e6).toFixed(2)+'M'; if(n>=1e3)return (n/1e3).toFixed(1)+'K'; return n.toString(); }
+function fmt(n,dec){
+  if(dec){
+    if(n>=1e9)return (n/1e9).toFixed(dec)+'B';
+    if(n>=1e6)return (n/1e6).toFixed(dec)+'M';
+    if(n>=1e3)return (n/1e3).toFixed(dec)+'K';
+    return n.toFixed(dec);
+  }
+  n=Math.floor(n);
+  if(n>=1e9)return (n/1e9).toFixed(2)+'B';
+  if(n>=1e6)return (n/1e6).toFixed(2)+'M';
+  if(n>=1e3)return (n/1e3).toFixed(1)+'K';
+  return n.toLocaleString();
+}
 function fmtTime(s){ return LANGS[currentLang].fmtTime(s); }
 function getColor(tier){ return TIER_COLORS[tier]; }
 
@@ -561,6 +573,7 @@ function getColor(tier){ return TIER_COLORS[tier]; }
 // INIT
 // ═══════════════════════════════════════
 function init(){
+  let offlineBonus=0;
   try{
     const sv=localStorage.getItem('opayestate_v2');
     if(sv){
@@ -571,6 +584,18 @@ function init(){
       G.tokens     =d.tokens      ||500;
       G.totalEarned=d.totalEarned ||500;
       if(d.lang) currentLang=d.lang;
+      // OFFLINE INCOME: kapalıyken geçen süreyi hesapla
+      if(d.lastSave && d.lastSave>0){
+        recomputeIncome();
+        if(G.incomePerSec>0){
+          const offlineSec=Math.min((Date.now()-d.lastSave)/1000, 8*3600); // max 8 saat
+          if(offlineSec>5){
+            offlineBonus=G.incomePerSec*offlineSec;
+            G.tokens+=offlineBonus;
+            G.totalEarned+=offlineBonus;
+          }
+        }
+      }
     }
   }catch(e){}
   // apply saved lang
@@ -583,34 +608,41 @@ function init(){
   buildLeaderboard();
   updateUI();
   startLoop();
+  // Offline bonus bildirimi
+  if(offlineBonus>5){
+    setTimeout(()=>showToast('\u23F0 Ho\u015f geldin! Yokken +$'+fmt(offlineBonus)+' $ kazand\u0131n!'),900);
+  }
 }
 
 // ═══════════════════════════════════════
-// GAME LOOP
+// GAME LOOP — kazanç 3 saniyede bir toplu eklenir
 // ═══════════════════════════════════════
-let lastTick=Date.now();
-let floatAccum=0;
+let lastBatch=Date.now();
+const BATCH_SEC=3; // kaç saniyede bir eklensin
 
 function startLoop(){
+  // Ana loop: sadece UI güncelle, task kontrol, save
   setInterval(()=>{
     const now=Date.now();
-    const dt=(now-lastTick)/1000;
-    lastTick=now;
-    if(G.incomePerSec>0){
-      const earned=G.incomePerSec*dt;
-      G.tokens+=earned; G.totalEarned+=earned; floatAccum+=earned;
-      if(floatAccum>=G.incomePerSec*3){ floatAccum=0; showFloatIncome(); }
-    }
     TASK_CHECKS.forEach((chk,i)=>{ if(!G.tasksDone[i]&&chk(G)) G.tasksDone[i]=true; });
     updateUI();
     if(Math.floor(now/1000)%5===0) save();
-  },200);
+  },500);
+
+  // Kazanç loop: tam olarak BATCH_SEC'te bir toplu ekle
+  setInterval(()=>{
+    if(G.incomePerSec<=0) return;
+    const batch=G.incomePerSec*BATCH_SEC;
+    G.tokens+=batch;
+    G.totalEarned+=batch;
+    showFloatIncome(batch);
+  }, BATCH_SEC*1000);
 }
 
-function showFloatIncome(){
+function showFloatIncome(amount){
   const el=document.createElement('div');
   el.className='float-income';
-  el.textContent=`+${fmt(G.incomePerSec*3)} OPT`;
+  el.textContent='$'+fmt(amount,2);
   el.style.left=(50+Math.random()*20-10)+'%';
   el.style.top=(30+Math.random()*20)+'%';
   el.style.transform='translateX(-50%)';
@@ -622,9 +654,9 @@ function showFloatIncome(){
 // UI UPDATE
 // ═══════════════════════════════════════
 function updateUI(){
-  document.getElementById('balEl').textContent      =fmt(G.tokens);
-  document.getElementById('incPerSec').textContent  =fmt(G.incomePerSec);
-  document.getElementById('incPerHour').textContent =fmt(G.incomePerSec*3600);
+  document.getElementById('balEl').textContent      =fmt(G.tokens,2);
+  document.getElementById('incPerSec').textContent  ='$'+fmt(G.incomePerSec);
+  document.getElementById('incPerHour').textContent ='$'+fmt(G.incomePerSec*3600);
   document.getElementById('totalPropEl').textContent=G.totalProps;
 
   const ranks=LANGS[currentLang].ranks;
@@ -642,9 +674,9 @@ function updateUI(){
     const badge=document.getElementById('pbadge-'+p.id);
     if(badge) badge.textContent=lvl===0?L.lbl_none:`${L.lbl_level}${lvl}/${p.maxLevel}`;
     const incEl=document.getElementById('pinc-'+p.id);
-    if(incEl) incEl.textContent=inc>0?fmt(inc)+L.lbl_sec:'—';
+    if(incEl) incEl.textContent=inc>0?'$'+fmt(inc)+L.lbl_sec:'—';
     const costEl=document.getElementById('pcost-'+p.id);
-    if(costEl) costEl.textContent=maxed?L.lbl_max:fmt(cost)+' OPT';
+    if(costEl) costEl.textContent=maxed?L.lbl_max:'$'+fmt(cost);
     const fill=document.getElementById('pfill-'+p.id);
     if(fill) fill.style.width=(lvl/p.maxLevel*100)+'%';
     const btn=document.getElementById('pbtn-'+p.id);
@@ -707,11 +739,11 @@ function buildMarket(){
             <div class="pstat-lbl">${L.lbl_income}</div>
           </div>
           <div class="pstat">
-            <div class="pstat-val" style="color:${getColor(p.tier)}">${fmt(nextInc)}${L.lbl_sec}</div>
+            <div class="pstat-val" style="color:${getColor(p.tier)}">$${fmt(nextInc)}${L.lbl_sec}</div>
             <div class="pstat-lbl">${L.lbl_next}</div>
           </div>
           <div class="pstat">
-            <div class="pstat-val" id="pcost-${p.id}" style="color:var(--gold)">${maxed?L.lbl_max:fmt(cost)+' OPT'}</div>
+            <div class="pstat-val" id="pcost-${p.id}" style="color:var(--gold)">${maxed?L.lbl_max:'$'+fmt(cost)}</div>
             <div class="pstat-lbl">${L.lbl_cost}</div>
           </div>
         </div>
@@ -750,8 +782,8 @@ function openModal(id){
   document.getElementById('mTitle').textContent=pd.name;
   document.getElementById('mLoc').textContent='📍 '+pd.loc;
   document.getElementById('mLevel').textContent=maxed?'MAX ✓':`${lvl} / ${p.maxLevel}`;
-  document.getElementById('mNextIncome').textContent=fmt(nextInc)+L.lbl_sec;
-  document.getElementById('mCost').textContent=maxed?'—':fmt(cost)+' OPT';
+  document.getElementById('mNextIncome').textContent='$'+fmt(nextInc)+L.lbl_sec;
+  document.getElementById('mCost').textContent=maxed?'—':'$'+fmt(cost);
   const roi=nextInc>0?fmtTime(cost/nextInc):'∞';
   document.getElementById('mROI').textContent=maxed?'—':roi;
   document.getElementById('mInfo').innerHTML=maxed
@@ -762,7 +794,7 @@ function openModal(id){
   btn.style.background=p.btnColor; btn.style.color='var(--bg)';
   btn.disabled=maxed||G.tokens<cost;
   btn.style.opacity=(G.tokens<cost&&!maxed)?'0.4':'1';
-  btn.textContent=maxed?L.btn_max:lvl===0?`${L.btn_buy} – ${fmt(cost)} OPT`:`${L.btn_upgrade} – ${fmt(cost)} OPT`;
+  btn.textContent=maxed?L.btn_max:lvl===0?`${L.btn_buy} – $${fmt(cost)}`:`${L.btn_upgrade} – $${fmt(cost)}`;
   document.getElementById('mCancelBtn').textContent=L.cancel;
   document.getElementById('modalBg').classList.add('open');
 }
@@ -798,14 +830,14 @@ function updatePortfolio(){
     return;
   }
   empty.style.display='none'; grid.style.display='grid';
-  sub.textContent=L.port_sub(owned.length,fmt(G.incomePerSec));
+  sub.textContent=L.port_sub(owned.length,'$'+fmt(G.incomePerSec));
   grid.innerHTML='';
   owned.forEach(p=>{
     const lvl=G.propLevels[p.id],inc=propIncome(p),pd=tProp(p.id);
     const el=document.createElement('div');
     el.className='port-card';
     el.style.borderColor=getColor(p.tier)+'30';
-    el.innerHTML=`<div class="port-ico">${p.emoji}</div><div class="port-name">${pd.name}</div><div class="port-income" style="color:${getColor(p.tier)}">${fmt(inc)} OPT${L.lbl_sec}</div><div class="port-level" style="color:${getColor(p.tier)}80">${L.lbl_level}${lvl} / ${p.maxLevel}</div>`;
+    el.innerHTML=`<div class="port-ico">${p.emoji}</div><div class="port-name">${pd.name}</div><div class="port-income" style="color:${getColor(p.tier)}">$${fmt(inc)}${L.lbl_sec}</div><div class="port-level" style="color:${getColor(p.tier)}80">${L.lbl_level}${lvl} / ${p.maxLevel}</div>`;
     el.onclick=()=>{ showPanel('market'); setTimeout(()=>{ const c=document.getElementById('pcard-'+p.id); if(c) c.scrollIntoView({behavior:'smooth',block:'center'}); },100); };
     grid.appendChild(el);
   });
@@ -827,7 +859,7 @@ function buildTasks(){
       <div class="task-head">
         <div class="task-ico">${['🏠','🏘️','🏪','💸','💎','🏆','👑'][i]}</div>
         <div class="task-info"><div class="task-name">${td.name}</div><div class="task-sub">${td.desc}</div></div>
-        <div class="task-reward">+${fmt(TASK_REWARDS[i])} OPT</div>
+        <div class="task-reward">+$${fmt(TASK_REWARDS[i])}</div>
       </div>
       <button class="claim-btn" id="tclaim-${i}" onclick="claimTask(${i})" ${(!done||claimed)?'disabled':''}>
         ${claimed?'✓':done?L.btn_buy:'🔒'}
@@ -852,7 +884,7 @@ function claimTask(i){
   if(!G.tasksDone[i]||G.tasksClaimed[i]) return;
   G.tokens+=TASK_REWARDS[i]; G.totalEarned+=TASK_REWARDS[i];
   G.tasksClaimed[i]=true;
-  showToast(LANGS[currentLang].toast_task+fmt(TASK_REWARDS[i])+' OPT');
+  showToast(LANGS[currentLang].toast_task+'$'+fmt(TASK_REWARDS[i]));
   updateTasks(); updateUI();
 }
 
@@ -877,8 +909,8 @@ function buildLeaderboard(){
           <div class="lb-props">${p.props} ${L.props_unit}</div>
         </div>
         <div class="lb-score">
-          <div class="lb-income">${fmt(p.inc)} OPT${L.lbl_sec}</div>
-          <div class="lb-total">${fmt(p.inc*3600)} OPT${L.lbl_hr}</div>
+          <div class="lb-income">${fmt(p.inc)}${L.lbl_sec}</div>
+          <div class="lb-total">${fmt(p.inc*3600)}${L.lbl_hr}</div>
         </div>
       </div>
     `;
@@ -911,6 +943,7 @@ function save(){
     tokens:G.tokens, totalEarned:G.totalEarned,
     propLevels:G.propLevels, tasksDone:G.tasksDone, tasksClaimed:G.tasksClaimed,
     lang:currentLang,
+    lastSave:Date.now(),
   }));
 }
 
